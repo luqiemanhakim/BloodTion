@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>226742637126-nl63qqg27a291geohhgebh00tl4q7qi4.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.226742637126-nl63qqg27a291geohhgebh00tl4q7qi4</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>226742637126-g0jg3kfm36lmdb87qauv869mnn0n4qhc.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDhzofmBNKmSWtpT895Br3HfxoOi1rI6Vg</string>
+	<key>GCM_SENDER_ID</key>
+	<string>226742637126</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.mycompany.bloodtion</string>
+	<key>PROJECT_ID</key>
+	<string>bloodtion-c312b</string>
+	<key>STORAGE_BUCKET</key>
+	<string>bloodtion-c312b.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:226742637126:ios:0b596021fe7f2588e6f047</string>
+</dict>
+</plist>
