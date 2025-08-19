@@ -1,30 +1,57 @@
 // Export pages
-export '/pages/login_page/login_page/login_page_widget.dart'
+export '/blood_tion/authentication/login_page/login_page_widget.dart'
     show LoginPageWidget;
-export '/pages/main/home_page/home_page_widget.dart' show HomePageWidget;
-export '/pages/main/tracker_page/tracker_page_widget.dart'
+export '/blood_tion/main/home_page/home_page_widget.dart' show HomePageWidget;
+export '/blood_tion/main/tracker_page/tracker_page_widget.dart'
     show TrackerPageWidget;
-export '/pages/main/profilepage/profilepage_widget.dart' show ProfilepageWidget;
-export '/pages/register_page/first_page/first_page_widget.dart'
-    show FirstPageWidget;
-export '/pages/register_page/sec_page/sec_page_widget.dart' show SecPageWidget;
-export '/pages/register_page/third_page/third_page_widget.dart'
-    show ThirdPageWidget;
-export '/pages/register_page/fourth_page/fourth_page_widget.dart'
-    show FourthPageWidget;
-export '/pages/register_page/fifth_page/fifth_page_widget.dart'
-    show FifthPageWidget;
-export '/pages/register_page/full_name_page/full_name_page_widget.dart'
-    show FullNamePageWidget;
-export '/pages/main/edit_profile_page/edit_profile_page_widget.dart'
-    show EditProfilePageWidget;
-export '/pages/get_start_page/get_start_page_widget.dart'
-    show GetStartPageWidget;
-export '/pages/register_page/nickname/nickname_widget.dart' show NicknameWidget;
-export '/pages/main/user_profile/user_profile_widget.dart'
-    show UserProfileWidget;
-export '/pages/main/user_profile_update/user_profile_update_widget.dart'
-    show UserProfileUpdateWidget;
-export '/medical_history/medical_history_widget.dart' show MedicalHistoryWidget;
-export '/display_med_history/display_med_history_widget.dart'
-    show DisplayMedHistoryWidget;
+export '/blood_tion/register_page/create_acc_page2/create_acc_page2_widget.dart'
+    show CreateAccPage2Widget;
+export '/blood_tion/register_page/phone_num_page5/phone_num_page5_widget.dart'
+    show PhoneNumPage5Widget;
+export '/blood_tion/register_page/address_page6/address_page6_widget.dart'
+    show AddressPage6Widget;
+export '/blood_tion/register_page/gender_page7/gender_page7_widget.dart'
+    show GenderPage7Widget;
+export '/blood_tion/register_page/blood_group_page8/blood_group_page8_widget.dart'
+    show BloodGroupPage8Widget;
+export '/blood_tion/register_page/full_name_page3/full_name_page3_widget.dart'
+    show FullNamePage3Widget;
+export '/blood_tion/register_page/get_start_page1/get_start_page1_widget.dart'
+    show GetStartPage1Widget;
+export '/blood_tion/register_page/nickname_page9/nickname_page9_widget.dart'
+    show NicknamePage9Widget;
+export '/blood_tion/medical_history/medical_history/medical_history_widget.dart'
+    show MedicalHistoryWidget;
+export '/blood_tion/donation_tips/donation_tips/donation_tips_widget.dart'
+    show DonationTipsWidget;
+export '/blood_tion/medical_history/display_med_his/display_med_his_widget.dart'
+    show DisplayMedHisWidget;
+export '/blood_tion/donation_tips/pre_donation/pre_donation_widget.dart'
+    show PreDonationWidget;
+export '/blood_tion/donation_tips/post_donation/post_donation_widget.dart'
+    show PostDonationWidget;
+export '/blood_tion/register_page/id_num_page4/id_num_page4_widget.dart'
+    show IdNumPage4Widget;
+export '/blood_tion/setting/send_emai_reset_pass/send_emai_reset_pass_widget.dart'
+    show SendEmaiResetPassWidget;
+export '/blood_tion/setting/update_password/update_password_widget.dart'
+    show UpdatePasswordWidget;
+export '/blood_tion/setting/your_acount/your_acount_widget.dart'
+    show YourAcountWidget;
+export '/blood_tion/main/points_and_reward/points_and_reward_widget.dart'
+    show PointsAndRewardWidget;
+export '/blood_tion/setting/notification/notification_widget.dart'
+    show NotificationWidget;
+export '/blood_tion/register_page/profile_picture10/profile_picture10_widget.dart'
+    show ProfilePicture10Widget;
+export '/blood_tion/profile_page/update_profile_picture/update_profile_picture_widget.dart'
+    show UpdateProfilePictureWidget;
+export '/blood_tion/profile_page/user_profile_page/user_profile_page_widget.dart'
+    show UserProfilePageWidget;
+export '/blood_tion/profile_page/update_user_profile_page/update_user_profile_page_widget.dart'
+    show UpdateUserProfilePageWidget;
+export '/blood_tion/main/testtt/testtt_widget.dart' show TestttWidget;
+export '/blood_tion/main/nearby_search/nearby_search_widget.dart'
+    show NearbySearchWidget;
+export '/blood_tion/main/urgent_blood_request/urgent_blood_request_widget.dart'
+    show UrgentBloodRequestWidget;

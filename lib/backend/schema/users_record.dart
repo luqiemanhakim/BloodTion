@@ -9,9 +9,9 @@ import '/flutter_flow/flutter_flow_util.dart';
 
 class UsersRecord extends FirestoreRecord {
   UsersRecord._(
-    super.reference,
-    super.data,
-  ) {
+    DocumentReference reference,
+    Map<String, dynamic> data,
+  ) : super(reference, data) {
     _initializeFields();
   }
 
@@ -24,11 +24,6 @@ class UsersRecord extends FirestoreRecord {
   String? _displayName;
   String get displayName => _displayName ?? '';
   bool hasDisplayName() => _displayName != null;
-
-  // "photo_url" field.
-  String? _photoUrl;
-  String get photoUrl => _photoUrl ?? '';
-  bool hasPhotoUrl() => _photoUrl != null;
 
   // "uid" field.
   String? _uid;
@@ -65,10 +60,49 @@ class UsersRecord extends FirestoreRecord {
   String get nickName => _nickName ?? '';
   bool hasNickName() => _nickName != null;
 
+  // "fcmToken" field.
+  String? _fcmToken;
+  String get fcmToken => _fcmToken ?? '';
+  bool hasFcmToken() => _fcmToken != null;
+
+  // "idNum" field.
+  String? _idNum;
+  String get idNum => _idNum ?? '';
+  bool hasIdNum() => _idNum != null;
+
+  // "photo_url" field.
+  String? _photoUrl;
+  String get photoUrl => _photoUrl ?? '';
+  bool hasPhotoUrl() => _photoUrl != null;
+
+  // "userState" field.
+  String? _userState;
+  String get userState => _userState ?? '';
+  bool hasUserState() => _userState != null;
+
+  // "userPostcode" field.
+  String? _userPostcode;
+  String get userPostcode => _userPostcode ?? '';
+  bool hasUserPostcode() => _userPostcode != null;
+
+  // "userCity" field.
+  String? _userCity;
+  String get userCity => _userCity ?? '';
+  bool hasUserCity() => _userCity != null;
+
+  // "location" field.
+  LatLng? _location;
+  LatLng? get location => _location;
+  bool hasLocation() => _location != null;
+
+  // "address" field.
+  String? _address;
+  String get address => _address ?? '';
+  bool hasAddress() => _address != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _displayName = snapshotData['display_name'] as String?;
-    _photoUrl = snapshotData['photo_url'] as String?;
     _uid = snapshotData['uid'] as String?;
     _createdTime = snapshotData['created_time'] as DateTime?;
     _phoneNumber = snapshotData['phone_number'] as String?;
@@ -76,6 +110,14 @@ class UsersRecord extends FirestoreRecord {
     _bloodGroup = snapshotData['bloodGroup'] as String?;
     _fullAddress = snapshotData['fullAddress'] as String?;
     _nickName = snapshotData['nickName'] as String?;
+    _fcmToken = snapshotData['fcmToken'] as String?;
+    _idNum = snapshotData['idNum'] as String?;
+    _photoUrl = snapshotData['photo_url'] as String?;
+    _userState = snapshotData['userState'] as String?;
+    _userPostcode = snapshotData['userPostcode'] as String?;
+    _userCity = snapshotData['userCity'] as String?;
+    _location = snapshotData['location'] as LatLng?;
+    _address = snapshotData['address'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -114,7 +156,6 @@ class UsersRecord extends FirestoreRecord {
 Map<String, dynamic> createUsersRecordData({
   String? email,
   String? displayName,
-  String? photoUrl,
   String? uid,
   DateTime? createdTime,
   String? phoneNumber,
@@ -122,12 +163,19 @@ Map<String, dynamic> createUsersRecordData({
   String? bloodGroup,
   String? fullAddress,
   String? nickName,
+  String? fcmToken,
+  String? idNum,
+  String? photoUrl,
+  String? userState,
+  String? userPostcode,
+  String? userCity,
+  LatLng? location,
+  String? address,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
       'email': email,
       'display_name': displayName,
-      'photo_url': photoUrl,
       'uid': uid,
       'created_time': createdTime,
       'phone_number': phoneNumber,
@@ -135,6 +183,14 @@ Map<String, dynamic> createUsersRecordData({
       'bloodGroup': bloodGroup,
       'fullAddress': fullAddress,
       'nickName': nickName,
+      'fcmToken': fcmToken,
+      'idNum': idNum,
+      'photo_url': photoUrl,
+      'userState': userState,
+      'userPostcode': userPostcode,
+      'userCity': userCity,
+      'location': location,
+      'address': address,
     }.withoutNulls,
   );
 
@@ -148,28 +204,42 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
   bool equals(UsersRecord? e1, UsersRecord? e2) {
     return e1?.email == e2?.email &&
         e1?.displayName == e2?.displayName &&
-        e1?.photoUrl == e2?.photoUrl &&
         e1?.uid == e2?.uid &&
         e1?.createdTime == e2?.createdTime &&
         e1?.phoneNumber == e2?.phoneNumber &&
         e1?.gender == e2?.gender &&
         e1?.bloodGroup == e2?.bloodGroup &&
         e1?.fullAddress == e2?.fullAddress &&
-        e1?.nickName == e2?.nickName;
+        e1?.nickName == e2?.nickName &&
+        e1?.fcmToken == e2?.fcmToken &&
+        e1?.idNum == e2?.idNum &&
+        e1?.photoUrl == e2?.photoUrl &&
+        e1?.userState == e2?.userState &&
+        e1?.userPostcode == e2?.userPostcode &&
+        e1?.userCity == e2?.userCity &&
+        e1?.location == e2?.location &&
+        e1?.address == e2?.address;
   }
 
   @override
   int hash(UsersRecord? e) => const ListEquality().hash([
         e?.email,
         e?.displayName,
-        e?.photoUrl,
         e?.uid,
         e?.createdTime,
         e?.phoneNumber,
         e?.gender,
         e?.bloodGroup,
         e?.fullAddress,
-        e?.nickName
+        e?.nickName,
+        e?.fcmToken,
+        e?.idNum,
+        e?.photoUrl,
+        e?.userState,
+        e?.userPostcode,
+        e?.userCity,
+        e?.location,
+        e?.address
       ]);
 
   @override

@@ -39,10 +39,54 @@
               "client_type": 3
             },
             {
-              "client_id": "226742637126-nl63qqg27a291geohhgebh00tl4q7qi4.apps.googleusercontent.com",
+              "client_id": "226742637126-08nmeh5qesrbpettobgv8urt6ekpf89q.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.mycompany.bloodtion"
+                "bundle_id": "com.mycompany.bloodtionweb"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:226742637126:android:dacfbde6bbf975b1e6f047",
+        "android_client_info": {
+          "package_name": "com.mycompany.bloodtionweb"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "226742637126-815k76ocp1b0iq4v5eb20k7r2gu74iui.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mycompany.bloodtionweb",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "226742637126-5kakrtss6ue48idd92keo5c7urr3mfvk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyClVhVdokKHaN-HqVH7rhHbsOAFpA9IwB0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "226742637126-5kakrtss6ue48idd92keo5c7urr3mfvk.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "226742637126-08nmeh5qesrbpettobgv8urt6ekpf89q.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mycompany.bloodtionweb"
               }
             }
           ]

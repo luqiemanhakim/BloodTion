@@ -2,11 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '/backend/backend.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
-import '/index.dart';
+import '/backend/push_notifications/push_notifications_handler.dart'
+    show PushNotificationsHandler;
 import '/flutter_flow/flutter_flow_util.dart';
+
+import '/index.dart';
 
 export 'package:go_router/go_router.dart';
 export 'serialization_util.dart';
@@ -74,108 +78,176 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
       errorBuilder: (context, state) =>
-          appStateNotifier.loggedIn ? const HomePageWidget() : const GetStartPageWidget(),
+          appStateNotifier.loggedIn ? HomePageWidget() : GetStartPage1Widget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
           builder: (context, _) => appStateNotifier.loggedIn
-              ? const HomePageWidget()
-              : const GetStartPageWidget(),
+              ? HomePageWidget()
+              : GetStartPage1Widget(),
         ),
         FFRoute(
-          name: 'LoginPage',
-          path: '/loginPage',
-          builder: (context, params) => const LoginPageWidget(),
+          name: LoginPageWidget.routeName,
+          path: LoginPageWidget.routePath,
+          builder: (context, params) => LoginPageWidget(),
         ),
         FFRoute(
-          name: 'HomePage',
-          path: '/homePage',
-          builder: (context, params) => const HomePageWidget(),
-        ),
-        FFRoute(
-          name: 'trackerPage',
-          path: '/trackerPage',
-          builder: (context, params) => const TrackerPageWidget(),
-        ),
-        FFRoute(
-          name: 'profilepage',
-          path: '/profilepage',
-          builder: (context, params) => const ProfilepageWidget(),
-        ),
-        FFRoute(
-          name: 'firstPage',
-          path: '/firstPage',
-          builder: (context, params) => const FirstPageWidget(),
-        ),
-        FFRoute(
-          name: 'secPage',
-          path: '/secPage',
-          builder: (context, params) => const SecPageWidget(),
-        ),
-        FFRoute(
-          name: 'thirdPage',
-          path: '/thirdPage',
-          builder: (context, params) => const ThirdPageWidget(),
-        ),
-        FFRoute(
-          name: 'fourthPage',
-          path: '/fourthPage',
-          builder: (context, params) => const FourthPageWidget(),
-        ),
-        FFRoute(
-          name: 'fifthPage',
-          path: '/fifthPage',
-          builder: (context, params) => const FifthPageWidget(),
-        ),
-        FFRoute(
-          name: 'fullNamePage',
-          path: '/fullNamePage',
-          builder: (context, params) => const FullNamePageWidget(),
-        ),
-        FFRoute(
-          name: 'editProfilePage',
-          path: '/editProfilePage',
-          builder: (context, params) => const EditProfilePageWidget(),
-        ),
-        FFRoute(
-          name: 'GetStartPage',
-          path: '/getStartPage',
-          builder: (context, params) => const GetStartPageWidget(),
-        ),
-        FFRoute(
-          name: 'nickname',
-          path: '/nickname',
-          builder: (context, params) => const NicknameWidget(),
-        ),
-        FFRoute(
-          name: 'userProfile',
-          path: '/userProfile',
-          builder: (context, params) => const UserProfileWidget(),
-        ),
-        FFRoute(
-          name: 'userProfileUpdate',
-          path: '/userProfileUpdate',
-          builder: (context, params) => const UserProfileUpdateWidget(),
-        ),
-        FFRoute(
-          name: 'medicalHistory',
-          path: '/medicalHistory',
-          builder: (context, params) => const MedicalHistoryWidget(),
-        ),
-        FFRoute(
-          name: 'DisplayMedHistory',
-          path: '/displayMedHistory',
-          builder: (context, params) => DisplayMedHistoryWidget(
-            qtn1: params.getParam(
-              'qtn1',
+          name: HomePageWidget.routeName,
+          path: HomePageWidget.routePath,
+          builder: (context, params) => HomePageWidget(
+            medicalHistoryCheck: params.getParam<DocumentReference>(
+              'medicalHistoryCheck',
               ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['medHistory'],
+              isList: true,
+              collectionNamePath: ['users', 'medicalHistory'],
             ),
           ),
+        ),
+        FFRoute(
+          name: TrackerPageWidget.routeName,
+          path: TrackerPageWidget.routePath,
+          builder: (context, params) => TrackerPageWidget(),
+        ),
+        FFRoute(
+          name: CreateAccPage2Widget.routeName,
+          path: CreateAccPage2Widget.routePath,
+          builder: (context, params) => CreateAccPage2Widget(),
+        ),
+        FFRoute(
+          name: PhoneNumPage5Widget.routeName,
+          path: PhoneNumPage5Widget.routePath,
+          builder: (context, params) => PhoneNumPage5Widget(),
+        ),
+        FFRoute(
+          name: AddressPage6Widget.routeName,
+          path: AddressPage6Widget.routePath,
+          builder: (context, params) => AddressPage6Widget(),
+        ),
+        FFRoute(
+          name: GenderPage7Widget.routeName,
+          path: GenderPage7Widget.routePath,
+          builder: (context, params) => GenderPage7Widget(),
+        ),
+        FFRoute(
+          name: BloodGroupPage8Widget.routeName,
+          path: BloodGroupPage8Widget.routePath,
+          builder: (context, params) => BloodGroupPage8Widget(),
+        ),
+        FFRoute(
+          name: FullNamePage3Widget.routeName,
+          path: FullNamePage3Widget.routePath,
+          builder: (context, params) => FullNamePage3Widget(),
+        ),
+        FFRoute(
+          name: GetStartPage1Widget.routeName,
+          path: GetStartPage1Widget.routePath,
+          builder: (context, params) => GetStartPage1Widget(),
+        ),
+        FFRoute(
+          name: NicknamePage9Widget.routeName,
+          path: NicknamePage9Widget.routePath,
+          builder: (context, params) => NicknamePage9Widget(),
+        ),
+        FFRoute(
+          name: MedicalHistoryWidget.routeName,
+          path: MedicalHistoryWidget.routePath,
+          builder: (context, params) => MedicalHistoryWidget(),
+        ),
+        FFRoute(
+          name: DonationTipsWidget.routeName,
+          path: DonationTipsWidget.routePath,
+          builder: (context, params) => DonationTipsWidget(),
+        ),
+        FFRoute(
+          name: DisplayMedHisWidget.routeName,
+          path: DisplayMedHisWidget.routePath,
+          builder: (context, params) => DisplayMedHisWidget(
+            medHistory: params.getParam<DocumentReference>(
+              'medHistory',
+              ParamType.DocumentReference,
+              isList: true,
+              collectionNamePath: ['users', 'medicalHistory'],
+            ),
+          ),
+        ),
+        FFRoute(
+          name: PreDonationWidget.routeName,
+          path: PreDonationWidget.routePath,
+          builder: (context, params) => PreDonationWidget(),
+        ),
+        FFRoute(
+          name: PostDonationWidget.routeName,
+          path: PostDonationWidget.routePath,
+          builder: (context, params) => PostDonationWidget(),
+        ),
+        FFRoute(
+          name: IdNumPage4Widget.routeName,
+          path: IdNumPage4Widget.routePath,
+          builder: (context, params) => IdNumPage4Widget(),
+        ),
+        FFRoute(
+          name: SendEmaiResetPassWidget.routeName,
+          path: SendEmaiResetPassWidget.routePath,
+          builder: (context, params) => SendEmaiResetPassWidget(),
+        ),
+        FFRoute(
+          name: UpdatePasswordWidget.routeName,
+          path: UpdatePasswordWidget.routePath,
+          builder: (context, params) => UpdatePasswordWidget(),
+        ),
+        FFRoute(
+          name: YourAcountWidget.routeName,
+          path: YourAcountWidget.routePath,
+          builder: (context, params) => YourAcountWidget(),
+        ),
+        FFRoute(
+          name: PointsAndRewardWidget.routeName,
+          path: PointsAndRewardWidget.routePath,
+          builder: (context, params) => PointsAndRewardWidget(),
+        ),
+        FFRoute(
+          name: NotificationWidget.routeName,
+          path: NotificationWidget.routePath,
+          builder: (context, params) => NotificationWidget(),
+        ),
+        FFRoute(
+          name: ProfilePicture10Widget.routeName,
+          path: ProfilePicture10Widget.routePath,
+          builder: (context, params) => ProfilePicture10Widget(),
+        ),
+        FFRoute(
+          name: UpdateProfilePictureWidget.routeName,
+          path: UpdateProfilePictureWidget.routePath,
+          builder: (context, params) => UpdateProfilePictureWidget(),
+        ),
+        FFRoute(
+          name: UserProfilePageWidget.routeName,
+          path: UserProfilePageWidget.routePath,
+          builder: (context, params) => UserProfilePageWidget(),
+        ),
+        FFRoute(
+          name: UpdateUserProfilePageWidget.routeName,
+          path: UpdateUserProfilePageWidget.routePath,
+          builder: (context, params) => UpdateUserProfilePageWidget(),
+        ),
+        FFRoute(
+          name: TestttWidget.routeName,
+          path: TestttWidget.routePath,
+          builder: (context, params) => TestttWidget(),
+        ),
+        FFRoute(
+          name: NearbySearchWidget.routeName,
+          path: NearbySearchWidget.routePath,
+          builder: (context, params) => NearbySearchWidget(),
+        ),
+        FFRoute(
+          name: UrgentBloodRequestWidget.routeName,
+          path: UrgentBloodRequestWidget.routePath,
+          builder: (context, params) => UrgentBloodRequestWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
+      observers: [routeObserver],
     );
 
 extension NavParamExtensions on Map<String, String?> {
@@ -293,6 +365,7 @@ class FFParameters {
     ParamType type, {
     bool isList = false,
     List<String>? collectionNamePath,
+    StructBuilder<T>? structBuilder,
   }) {
     if (futureParamValues.containsKey(paramName)) {
       return futureParamValues[paramName];
@@ -311,6 +384,7 @@ class FFParameters {
       type,
       isList,
       collectionNamePath: collectionNamePath,
+      structBuilder: structBuilder,
     );
   }
 }
@@ -344,7 +418,7 @@ class FFRoute {
 
           if (requireAuth && !appStateNotifier.loggedIn) {
             appStateNotifier.setRedirectLocationIfUnset(state.uri.toString());
-            return '/getStartPage';
+            return '/getStartPage1';
           }
           return null;
         },
@@ -365,7 +439,7 @@ class FFRoute {
                     fit: BoxFit.contain,
                   ),
                 )
-              : page;
+              : PushNotificationsHandler(child: page);
 
           final transitionInfo = state.transitionInfo;
           return transitionInfo.hasTransition
@@ -407,7 +481,7 @@ class TransitionInfo {
   final Duration duration;
   final Alignment? alignment;
 
-  static TransitionInfo appDefault() => const TransitionInfo(hasTransition: false);
+  static TransitionInfo appDefault() => TransitionInfo(hasTransition: false);
 }
 
 class RootPageContext {
